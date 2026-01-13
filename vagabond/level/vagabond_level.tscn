@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://cuvglnom2c8tj"]
+
+[ext_resource type="PackedScene" uid="uid://bl3irlw1tm0ws" path="res://vagabond/entities/player/player.tscn" id="1_bc7ww"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_um11p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_snopp"]
+size = Vector2(1.0013605, 1.0126579)
+
+[node name="Vagabond Level" type="Node2D"]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+self_modulate = Color(0.75307786, 0.95098764, 0.8478897, 1)
+position = Vector2(190, 199)
+scale = Vector2(367.5, 39.5)
+mesh = SubResource("BoxMesh_um11p")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="MeshInstance2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeshInstance2D/StaticBody2D"]
+shape = SubResource("RectangleShape2D_snopp")
+
+[node name="Player" parent="." instance=ExtResource("1_bc7ww")]
+position = Vector2(65, 153)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(65, 157)
+zoom = Vector2(3.5, 3.5)

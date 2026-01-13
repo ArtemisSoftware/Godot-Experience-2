@@ -1,0 +1,187 @@
+[gd_scene load_steps=24 format=3 uid="uid://bl3irlw1tm0ws"]
+
+[ext_resource type="Script" uid="uid://cfmooddpylb2u" path="res://vagabond/entities/player/player.gd" id="1_3mc3f"]
+[ext_resource type="Texture2D" uid="uid://dyjcx61i2e4fy" path="res://vagabond/entities/player/sprites/vagabond-idle.png" id="1_oosq7"]
+[ext_resource type="Texture2D" uid="uid://cdsh62o5up0j4" path="res://vagabond/entities/player/sprites/vagabond-run.png" id="2_3mc3f"]
+[ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="3_wv6es"]
+[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="4_5knyt"]
+[ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="5_c2xvs"]
+[ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="6_gblrv"]
+[ext_resource type="Script" uid="uid://dmcpimqxdl67r" path="res://vagabond/entities/player/state_machine/state_transition_manager.gd" id="8_5knyt"]
+[ext_resource type="PackedScene" uid="uid://bcwkugn6v3oy7" path="res://addons/godot_state_charts/utilities/state_chart_debugger.tscn" id="9_c2xvs"]
+[ext_resource type="Script" uid="uid://dqb2ibwl1xej4" path="res://vagabond/entities/player/state_machine/states/idle.gd" id="9_gblrv"]
+[ext_resource type="Script" uid="uid://bcp5c4prxc4b3" path="res://vagabond/entities/player/state_machine/states/run.gd" id="10_4skfq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4skfq"]
+atlas = ExtResource("1_oosq7")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyvkx"]
+atlas = ExtResource("1_oosq7")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oumh7"]
+atlas = ExtResource("2_3mc3f")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74ija"]
+atlas = ExtResource("2_3mc3f")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ttw7"]
+atlas = ExtResource("2_3mc3f")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oiack"]
+atlas = ExtResource("2_3mc3f")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mi4b3"]
+atlas = ExtResource("2_3mc3f")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxjd3"]
+atlas = ExtResource("2_3mc3f")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0poyo"]
+atlas = ExtResource("2_3mc3f")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3j4cs"]
+atlas = ExtResource("2_3mc3f")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wqbqd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4skfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyvkx")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oumh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74ija")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ttw7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oiack")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mi4b3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxjd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0poyo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3j4cs")
+}],
+"loop": false,
+"name": &"Run",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_03tjx"]
+radius = 4.0
+height = 18.76
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("body", "state_transition")]
+script = ExtResource("1_3mc3f")
+body = NodePath("Body")
+state_transition = NodePath("State Transition Manager")
+
+[node name="Body" type="Node2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Body"]
+position = Vector2(0, -20.08)
+sprite_frames = SubResource("SpriteFrames_wqbqd")
+animation = &"Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.55, 2)
+shape = SubResource("CapsuleShape2D_03tjx")
+
+[node name="StateChart" type="Node" parent="."]
+script = ExtResource("3_wv6es")
+metadata/_custom_type_script = "uid://couw105c3bde4"
+
+[node name="Root" type="Node" parent="StateChart"]
+script = ExtResource("4_5knyt")
+initial_state = NodePath("Ground State")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="Ground State" type="Node" parent="StateChart/Root"]
+script = ExtResource("4_5knyt")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateChart/Root/Ground State"]
+script = ExtResource("5_c2xvs")
+
+[node name="to_run" type="Node" parent="StateChart/Root/Ground State/Idle"]
+script = ExtResource("6_gblrv")
+to = NodePath("../../Run")
+event = &"run"
+delay_in_seconds = "0.0"
+
+[node name="Run" type="Node" parent="StateChart/Root/Ground State"]
+script = ExtResource("5_c2xvs")
+
+[node name="to_idle" type="Node" parent="StateChart/Root/Ground State/Run"]
+script = ExtResource("6_gblrv")
+to = NodePath("../../Idle")
+event = &"idle"
+delay_in_seconds = "0.0"
+
+[node name="to_air_state" type="Node" parent="StateChart/Root/Ground State"]
+script = ExtResource("6_gblrv")
+to = NodePath("../../Air State")
+event = &"air"
+delay_in_seconds = "0.0"
+
+[node name="Air State" type="Node" parent="StateChart/Root"]
+script = ExtResource("4_5knyt")
+
+[node name="to_ground_state" type="Node" parent="StateChart/Root/Air State"]
+script = ExtResource("6_gblrv")
+to = NodePath("../../Ground State")
+event = &"ground"
+delay_in_seconds = "0.0"
+
+[node name="State Transition Manager" type="Node" parent="." node_paths=PackedStringArray("state_chart", "animated_sprite_2d")]
+script = ExtResource("8_5knyt")
+state_chart = NodePath("../StateChart")
+animated_sprite_2d = NodePath("../Body/AnimatedSprite2D")
+
+[node name="Idle" type="Node" parent="State Transition Manager"]
+script = ExtResource("9_gblrv")
+
+[node name="Run" type="Node" parent="State Transition Manager"]
+script = ExtResource("10_4skfq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="StateChartDebugger" parent="CanvasLayer" instance=ExtResource("9_c2xvs")]
+offset_left = 50.0
+offset_top = -32.0
+offset_right = -548.0
+offset_bottom = -432.0
+initial_node_to_watch = NodePath("../../StateChart")
+
+[connection signal="state_entered" from="StateChart/Root/Ground State/Idle" to="State Transition Manager/Idle" method="_on_idle_state_entered"]
+[connection signal="state_physics_processing" from="StateChart/Root/Ground State/Idle" to="State Transition Manager/Idle" method="_on_idle_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Ground State/Run" to="State Transition Manager/Run" method="_on_run_state_entered"]
+[connection signal="state_physics_processing" from="StateChart/Root/Ground State/Run" to="State Transition Manager/Run" method="_on_run_state_physics_processing"]
