@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://bl3irlw1tm0ws"]
+[gd_scene load_steps=38 format=3 uid="uid://bl3irlw1tm0ws"]
 
 [ext_resource type="Script" uid="uid://cfmooddpylb2u" path="res://vagabond/entities/player/player.gd" id="1_3mc3f"]
 [ext_resource type="Texture2D" uid="uid://dyjcx61i2e4fy" path="res://vagabond/entities/player/sprites/vagabond-idle.png" id="1_oosq7"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://bcwkugn6v3oy7" path="res://addons/godot_state_charts/utilities/state_chart_debugger.tscn" id="9_c2xvs"]
 [ext_resource type="Script" uid="uid://dqb2ibwl1xej4" path="res://vagabond/entities/player/state_machine/states/idle.gd" id="9_gblrv"]
 [ext_resource type="Script" uid="uid://bcp5c4prxc4b3" path="res://vagabond/entities/player/state_machine/states/run.gd" id="10_4skfq"]
+[ext_resource type="Script" uid="uid://c50wxanc2ku0q" path="res://vagabond/entities/player/state_machine/root_state_manager.gd" id="12_mi4b3"]
 [ext_resource type="Script" uid="uid://dnqcj8u7hkna8" path="res://vagabond/entities/player/state_machine/states/jump.gd" id="14_0poyo"]
 [ext_resource type="Script" uid="uid://digqjvqw5h3vf" path="res://vagabond/entities/player/state_machine/states/double_jump.gd" id="15_3j4cs"]
 [ext_resource type="Script" uid="uid://co4ve8ye1oujl" path="res://vagabond/entities/player/state_machine/states/fall.gd" id="16_wqbqd"]
@@ -177,7 +178,7 @@ height = 18.76
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("body", "state_transition")]
 script = ExtResource("1_3mc3f")
 body = NodePath("Body")
-state_transition = NodePath("State Transition Manager")
+state_transition = NodePath("Root_State_Manager/State Transition Manager")
 
 [node name="Body" type="Node2D" parent="."]
 
@@ -276,26 +277,6 @@ to = NodePath("../../Ground State")
 event = &"ground"
 delay_in_seconds = "0.0"
 
-[node name="State Transition Manager" type="Node" parent="." node_paths=PackedStringArray("state_chart", "animated_sprite_2d")]
-script = ExtResource("8_5knyt")
-state_chart = NodePath("../StateChart")
-animated_sprite_2d = NodePath("../Body/AnimatedSprite2D")
-
-[node name="Idle" type="Node" parent="State Transition Manager"]
-script = ExtResource("9_gblrv")
-
-[node name="Run" type="Node" parent="State Transition Manager"]
-script = ExtResource("10_4skfq")
-
-[node name="Jump" type="Node" parent="State Transition Manager"]
-script = ExtResource("14_0poyo")
-
-[node name="Double_Jump" type="Node" parent="State Transition Manager"]
-script = ExtResource("15_3j4cs")
-
-[node name="Fall" type="Node" parent="State Transition Manager"]
-script = ExtResource("16_wqbqd")
-
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="StateChartDebugger" parent="CanvasLayer" instance=ExtResource("9_c2xvs")]
@@ -305,12 +286,38 @@ offset_right = -548.0
 offset_bottom = -432.0
 initial_node_to_watch = NodePath("../../StateChart")
 
-[connection signal="state_physics_processing" from="StateChart/Root/Ground State" to="State Transition Manager" method="_on_ground_state_state_physics_processing"]
-[connection signal="state_entered" from="StateChart/Root/Ground State/Idle" to="State Transition Manager/Idle" method="_on_idle_state_entered"]
-[connection signal="state_physics_processing" from="StateChart/Root/Ground State/Idle" to="State Transition Manager/Idle" method="_on_idle_state_physics_processing"]
-[connection signal="state_entered" from="StateChart/Root/Ground State/Run" to="State Transition Manager/Run" method="_on_run_state_entered"]
-[connection signal="state_physics_processing" from="StateChart/Root/Ground State/Run" to="State Transition Manager/Run" method="_on_run_state_physics_processing"]
-[connection signal="state_physics_processing" from="StateChart/Root/Air State" to="State Transition Manager" method="_on_air_state_state_physics_processing"]
-[connection signal="state_entered" from="StateChart/Root/Air State/Jump" to="State Transition Manager/Jump" method="_on_jump_state_entered"]
-[connection signal="state_entered" from="StateChart/Root/Air State/Double_jump" to="State Transition Manager/Double_Jump" method="_on_double_jump_state_entered"]
-[connection signal="state_entered" from="StateChart/Root/Air State/Fall" to="State Transition Manager/Fall" method="_on_fall_state_entered"]
+[node name="Root_State_Manager" type="Node" parent="."]
+script = ExtResource("12_mi4b3")
+
+[node name="State Transition Manager" type="Node" parent="Root_State_Manager" node_paths=PackedStringArray("state_chart", "animated_sprite_2d", "parent")]
+script = ExtResource("8_5knyt")
+state_chart = NodePath("../../StateChart")
+animated_sprite_2d = NodePath("../../Body/AnimatedSprite2D")
+parent = NodePath("../..")
+
+[node name="Idle" type="Node" parent="Root_State_Manager/State Transition Manager"]
+script = ExtResource("9_gblrv")
+
+[node name="Run" type="Node" parent="Root_State_Manager/State Transition Manager"]
+script = ExtResource("10_4skfq")
+
+[node name="Jump" type="Node" parent="Root_State_Manager/State Transition Manager"]
+script = ExtResource("14_0poyo")
+
+[node name="Double_Jump" type="Node" parent="Root_State_Manager/State Transition Manager"]
+script = ExtResource("15_3j4cs")
+
+[node name="Fall" type="Node" parent="Root_State_Manager/State Transition Manager"]
+script = ExtResource("16_wqbqd")
+
+[connection signal="state_physics_processing" from="StateChart/Root/Ground State" to="Root_State_Manager/State Transition Manager" method="_on_ground_state_state_physics_processing"]
+[connection signal="state_physics_processing" from="StateChart/Root/Ground State" to="Root_State_Manager" method="_on_ground_state_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Ground State/Idle" to="Root_State_Manager/State Transition Manager/Idle" method="_on_idle_state_entered"]
+[connection signal="state_physics_processing" from="StateChart/Root/Ground State/Idle" to="Root_State_Manager/State Transition Manager/Idle" method="_on_idle_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Ground State/Run" to="Root_State_Manager/State Transition Manager/Run" method="_on_run_state_entered"]
+[connection signal="state_physics_processing" from="StateChart/Root/Ground State/Run" to="Root_State_Manager/State Transition Manager/Run" method="_on_run_state_physics_processing"]
+[connection signal="state_physics_processing" from="StateChart/Root/Air State" to="Root_State_Manager/State Transition Manager" method="_on_air_state_state_physics_processing"]
+[connection signal="state_physics_processing" from="StateChart/Root/Air State" to="Root_State_Manager" method="_on_air_state_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Air State/Jump" to="Root_State_Manager/State Transition Manager/Jump" method="_on_jump_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Air State/Double_jump" to="Root_State_Manager/State Transition Manager/Double_Jump" method="_on_double_jump_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Air State/Fall" to="Root_State_Manager/State Transition Manager/Fall" method="_on_fall_state_entered"]

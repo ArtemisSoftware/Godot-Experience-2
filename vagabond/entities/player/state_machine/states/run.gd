@@ -10,6 +10,5 @@ func _on_run_state_entered() -> void:
 
 func _on_run_state_physics_processing(delta: float) -> void:
 	var player = get_parent().parent
-	player._flip()
 	player.velocity.x = lerp(player.velocity.x, player._set_direction().x * speed, acceleration * delta)
 	pass 
