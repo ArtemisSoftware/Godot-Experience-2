@@ -12,6 +12,8 @@ extends CharacterBody2D
 var input_direction: Vector2
 var can_double_jump: bool = true
 var can_attack: bool = true
+var can_dash: bool = true
+
 var is_attacking: bool = false
 var is_falling: bool = false
 var jump_count: int
@@ -44,3 +46,11 @@ func _flip():
 	if _set_direction().x != 0:
 		body.scale.x = _set_direction().x
 	pass	
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	
+	if anim_name == "Dash_End":
+		can_dash = true
+
+	pass # Replace with function body.
