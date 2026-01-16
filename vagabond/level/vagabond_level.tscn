@@ -11,13 +11,24 @@ size = Vector2(1.0013605, 1.0126579)
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="."]
 self_modulate = Color(0.75307786, 0.95098764, 0.8478897, 1)
-position = Vector2(190, 199)
-scale = Vector2(367.5, 39.5)
+position = Vector2(70.625015, 251)
+scale = Vector2(450.75003, 39.5)
 mesh = SubResource("BoxMesh_um11p")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="MeshInstance2D"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeshInstance2D/StaticBody2D"]
+shape = SubResource("RectangleShape2D_snopp")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="."]
+self_modulate = Color(0.75307786, 0.95098764, 0.8478897, 1)
+position = Vector2(341, 203.00002)
+scale = Vector2(450.75003, 39.5)
+mesh = SubResource("BoxMesh_um11p")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="MeshInstance2D2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeshInstance2D2/StaticBody2D"]
 shape = SubResource("RectangleShape2D_snopp")
 
 [node name="Player" parent="." instance=ExtResource("1_bc7ww")]

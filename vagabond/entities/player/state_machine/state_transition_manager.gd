@@ -1,8 +1,9 @@
 extends Node
 
 @export var state_chart: StateChart
-@export var animated_sprite_2d: AnimatedSprite2D
+#@export var animated_sprite_2d: AnimatedSprite2D
 @export var parent: CharacterBody2D
+@onready var animation_player: AnimationPlayer = $"../../Body/AnimationPlayer"
 
 
 
@@ -19,17 +20,30 @@ func _transition():
 
 #--------------------------
 #SIGNALS
+#--------------------------
 
 func _on_ground_state_state_physics_processing(delta: float) -> void:
-	if parent._set_direction().x != 0:
+	
+	#if not parent.can_attack:
+		#state_chart.send_event("attack")
+		#return
+		
+	#if Input.is_action_just_pressed("attack"):
+		#parent.can_attack = false	
+
+		
+	if parent.is_attacking:
+		state_chart.send_event("attack")	
+		
+	elif parent._set_direction().x != 0:
 		state_chart.send_event("run")
 	else:
 		state_chart.send_event("idle")			
 	pass 
 
 
-func _on_air_state_state_physics_processing(delta: float) -> void:
-
+func _on_air_state_state_physics_processing(delta: float) -> void:	
+		
 	if parent.velocity.y > 0.0:
 		state_chart.send_event("fall")
 	else:
@@ -37,4 +51,16 @@ func _on_air_state_state_physics_processing(delta: float) -> void:
 			state_chart.send_event("double_jump")	
 		else:
 			state_chart.send_event("jump")	
+	pass # Replace with function body.
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+
+	if anim_name == "Double_Jump":
+		state_chart.send_event("fall")
+	
+	if anim_name == "Attack_1":	
+		parent.is_attacking = false
+		state_chart.send_event("idle")
+	
 	pass # Replace with function body.

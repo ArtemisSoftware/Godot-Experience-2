@@ -4,8 +4,8 @@ extends Node
 @export var acceleration: float = 70.0
 
 func _on_run_state_entered() -> void:
-	get_parent().animated_sprite_2d.play("Run")
-	pass # Replace with function body.
+	get_parent().animation_player.play("Run")
+	pass
 
 
 func _on_run_state_physics_processing(delta: float) -> void:

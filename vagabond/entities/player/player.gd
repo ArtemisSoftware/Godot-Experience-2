@@ -7,6 +7,10 @@ extends CharacterBody2D
 
 var input_direction: Vector2
 var can_double_jump: bool = true
+var can_attack: bool = true
+var is_attacking: bool = false
+var is_falling: bool = false
+var jump_count: int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

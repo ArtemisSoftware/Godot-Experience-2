@@ -6,7 +6,7 @@ extends Node
 @export var double_jump_velocity: float = -205.0
 @export var var_jump_multiplier: float = 0.5
 @export var coyote_time: float = 0.3
-@export var max_jump_count: int = 1
+@export var max_jump_count: int = 3
 
 @export var air_speed: float = 80
 @export var air_acceleration: float = 50
@@ -15,23 +15,29 @@ extends Node
 
 
 var coyote_timer: float
-var jump_count: int
+
 
 func _ready() -> void:
-	jump_count = max_jump_count
+	parent.is_falling = false
+	parent.jump_count = max_jump_count
 	coyote_timer = coyote_time
 	pass 
 
 
 func _on_ground_state_state_physics_processing(delta: float) -> void:
 		
-	jump_count = max_jump_count
+	parent.is_falling = false
+	parent.jump_count = max_jump_count
 	coyote_timer = coyote_time 
+	
+	if Input.is_action_just_pressed("attack"):
+		parent.is_attacking = true
+		
 	
 	if Input.is_action_just_pressed("jump"):
 		parent.velocity.y = jump_velocity
-		jump_count -= 1
-		parent.can_double_jump = true		
+		parent.can_double_jump = true	
+		parent.jump_count -= 1	
 	
 	pass 
 
@@ -51,16 +57,19 @@ func _gravity_and_jump_mechanic(delta):
 	if Input.is_action_just_pressed("jump") and coyote_timer > 0.0:
 		parent.velocity.y = jump_velocity
 		coyote_timer = 0.0
-		jump_count -= 1
-		parent.can_double_jump = true
+		parent.jump_count -= 1
+		parent.can_double_jump = false
+		print("1")
 		
-	if Input.is_action_just_pressed("jump") and jump_count > 0 and coyote_timer == 0.0:
+	if Input.is_action_just_pressed("jump") and parent.jump_count > 0 and coyote_timer == 0.0:
 		parent.velocity.y = double_jump_velocity
-		jump_count -= 1
+		parent.jump_count -= 1
 		parent.can_double_jump = false		
+		print("2")
 		
 	if Input.is_action_just_released("jump") and parent.velocity.y <= 0.0:
-		parent.velocity.y *= var_jump_multiplier		
+		parent.velocity.y *= var_jump_multiplier	
+		print("3")	
 		
 	_air_movement(delta)			
 	pass	
