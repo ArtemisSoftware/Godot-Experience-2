@@ -41,24 +41,28 @@ func _on_ground_state_state_physics_processing(delta: float) -> void:
 
 
 func _on_air_state_state_physics_processing(delta: float) -> void:	
+
+	if !parent.can_attack:
+		state_chart.send_event("attack") 
+		return
 		
-	if parent.velocity.y > 0.0:
+	if Input.is_action_just_pressed("attack"):
+		parent.can_attack = false	
+		
+		
+	if parent.velocity.y >= 0.0:
 		state_chart.send_event("fall")
 	else:
 		if parent.can_double_jump == false:
 			state_chart.send_event("double_jump")	
 		else:
 			state_chart.send_event("jump")	
-	pass # Replace with function body.
+	pass 
 
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 
 	if anim_name == "Double_Jump":
 		state_chart.send_event("fall")
-	
-	#if anim_name == "Attack_1":	
-		#parent.is_attacking = false
-		#state_chart.send_event("idle")
-	
-	pass # Replace with function body.
+
+	pass
