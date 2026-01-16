@@ -495,6 +495,20 @@ tracks/1/keys = {
 "update": 1,
 "values": [0, 1, 2, 3, 4]
 }
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Root_State_Manager/State Transition Manager/Attacks")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_combo_attack_window"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_l7fky"]
 resource_name = "Attack_2"
@@ -523,6 +537,20 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Root_State_Manager/State Transition Manager/Attacks")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_combo_attack_window"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_8xat6"]
@@ -575,6 +603,7 @@ height = 18.76
 script = ExtResource("1_3mc3f")
 body = NodePath("Body")
 state_transition = NodePath("Root_State_Manager/State Transition Manager")
+combo_input_mode = 1
 
 [node name="Body" type="Node2D" parent="."]
 
@@ -614,7 +643,7 @@ to = NodePath("../../Run")
 event = &"run"
 delay_in_seconds = "0.0"
 
-[node name="to_attack" type="Node" parent="StateChart/Root/Ground State/Idle"]
+[node name="attack" type="Node" parent="StateChart/Root/Ground State/Idle"]
 script = ExtResource("6_gblrv")
 to = NodePath("../../Attacks")
 event = &"attack"
@@ -629,13 +658,47 @@ to = NodePath("../../Idle")
 event = &"idle"
 delay_in_seconds = "0.0"
 
+[node name="attack" type="Node" parent="StateChart/Root/Ground State/Run"]
+script = ExtResource("6_gblrv")
+to = NodePath("../../Attacks")
+event = &"attack"
+delay_in_seconds = "0.0"
+
 [node name="Attacks" type="Node" parent="StateChart/Root/Ground State"]
+script = ExtResource("4_5knyt")
+initial_state = NodePath("Combo_1")
+
+[node name="Combo_1" type="Node" parent="StateChart/Root/Ground State/Attacks"]
+script = ExtResource("5_c2xvs")
+
+[node name="next" type="Node" parent="StateChart/Root/Ground State/Attacks/Combo_1"]
+script = ExtResource("6_gblrv")
+to = NodePath("../../Combo_2")
+event = &"next"
+delay_in_seconds = "0.0"
+
+[node name="Combo_2" type="Node" parent="StateChart/Root/Ground State/Attacks"]
+script = ExtResource("5_c2xvs")
+
+[node name="next" type="Node" parent="StateChart/Root/Ground State/Attacks/Combo_2"]
+script = ExtResource("6_gblrv")
+to = NodePath("../../Combo_3")
+event = &"next"
+delay_in_seconds = "0.0"
+
+[node name="Combo_3" type="Node" parent="StateChart/Root/Ground State/Attacks"]
 script = ExtResource("5_c2xvs")
 
 [node name="to_idle" type="Node" parent="StateChart/Root/Ground State/Attacks"]
 script = ExtResource("6_gblrv")
 to = NodePath("../../Idle")
 event = &"idle"
+delay_in_seconds = "0.0"
+
+[node name="to_run" type="Node" parent="StateChart/Root/Ground State/Attacks"]
+script = ExtResource("6_gblrv")
+to = NodePath("../../Run")
+event = &"run"
 delay_in_seconds = "0.0"
 
 [node name="to_air_state" type="Node" parent="StateChart/Root/Ground State"]
@@ -729,7 +792,7 @@ script = ExtResource("16_wqbqd")
 script = ExtResource("20_0poyo")
 
 [node name="Attack CoolDown Timer" type="Timer" parent="."]
-wait_time = 0.4
+wait_time = 0.6
 one_shot = true
 
 [connection signal="animation_finished" from="Body/AnimationPlayer" to="Root_State_Manager/State Transition Manager" method="_on_animation_player_animation_finished"]
@@ -739,9 +802,18 @@ one_shot = true
 [connection signal="state_physics_processing" from="StateChart/Root/Ground State/Idle" to="Root_State_Manager/State Transition Manager/Idle" method="_on_idle_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Ground State/Run" to="Root_State_Manager/State Transition Manager/Run" method="_on_run_state_entered"]
 [connection signal="state_physics_processing" from="StateChart/Root/Ground State/Run" to="Root_State_Manager/State Transition Manager/Run" method="_on_run_state_physics_processing"]
-[connection signal="state_entered" from="StateChart/Root/Ground State/Attacks" to="Root_State_Manager/State Transition Manager/Attacks" method="_on_attacks_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Ground State/Attacks/Combo_1" to="Root_State_Manager/State Transition Manager/Attacks" method="_on_combo_1_state_entered"]
+[connection signal="state_exited" from="StateChart/Root/Ground State/Attacks/Combo_1" to="Root_State_Manager/State Transition Manager/Attacks" method="_on_combo_state_exited"]
+[connection signal="state_physics_processing" from="StateChart/Root/Ground State/Attacks/Combo_1" to="Root_State_Manager/State Transition Manager/Attacks" method="_on_combo_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Ground State/Attacks/Combo_2" to="Root_State_Manager/State Transition Manager/Attacks" method="_on_combo_2_state_entered"]
+[connection signal="state_exited" from="StateChart/Root/Ground State/Attacks/Combo_2" to="Root_State_Manager/State Transition Manager/Attacks" method="_on_combo_state_exited"]
+[connection signal="state_physics_processing" from="StateChart/Root/Ground State/Attacks/Combo_2" to="Root_State_Manager/State Transition Manager/Attacks" method="_on_combo_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Ground State/Attacks/Combo_3" to="Root_State_Manager/State Transition Manager/Attacks" method="_on_combo_3_state_entered"]
+[connection signal="state_exited" from="StateChart/Root/Ground State/Attacks/Combo_3" to="Root_State_Manager/State Transition Manager/Attacks" method="_on_combo_state_exited"]
+[connection signal="state_physics_processing" from="StateChart/Root/Ground State/Attacks/Combo_3" to="Root_State_Manager/State Transition Manager/Attacks" method="_on_combo_state_physics_processing"]
 [connection signal="state_physics_processing" from="StateChart/Root/Air State" to="Root_State_Manager/State Transition Manager" method="_on_air_state_state_physics_processing"]
 [connection signal="state_physics_processing" from="StateChart/Root/Air State" to="Root_State_Manager" method="_on_air_state_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Air State/Jump" to="Root_State_Manager/State Transition Manager/Jump" method="_on_jump_state_entered"]
 [connection signal="state_entered" from="StateChart/Root/Air State/Double_jump" to="Root_State_Manager/State Transition Manager/Double_Jump" method="_on_double_jump_state_entered"]
 [connection signal="state_entered" from="StateChart/Root/Air State/Fall" to="Root_State_Manager/State Transition Manager/Fall" method="_on_fall_state_entered"]
+[connection signal="timeout" from="Attack CoolDown Timer" to="Root_State_Manager/State Transition Manager/Attacks" method="_on_attack_cool_down_timer_timeout"]

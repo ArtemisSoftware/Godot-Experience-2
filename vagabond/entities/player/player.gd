@@ -5,6 +5,10 @@ extends CharacterBody2D
 @export var state_transition: Node
 
 
+@export_group("Combo Settings")
+@export_enum("Manual", "Auto") var combo_input_mode := 0
+
+
 var input_direction: Vector2
 var can_double_jump: bool = true
 var can_attack: bool = true

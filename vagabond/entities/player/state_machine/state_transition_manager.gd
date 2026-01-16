@@ -24,18 +24,16 @@ func _transition():
 
 func _on_ground_state_state_physics_processing(delta: float) -> void:
 	
-	#if not parent.can_attack:
-		#state_chart.send_event("attack")
-		#return
-		
-	#if Input.is_action_just_pressed("attack"):
-		#parent.can_attack = false	
 
+	if !parent.can_attack:
+		state_chart.send_event("attack")
+		return
 		
-	if parent.is_attacking:
-		state_chart.send_event("attack")	
+	if Input.is_action_just_pressed("attack"):
+		parent.can_attack = false			
 		
-	elif parent._set_direction().x != 0:
+		
+	if parent._set_direction().x != 0:
 		state_chart.send_event("run")
 	else:
 		state_chart.send_event("idle")			
@@ -59,8 +57,8 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "Double_Jump":
 		state_chart.send_event("fall")
 	
-	if anim_name == "Attack_1":	
-		parent.is_attacking = false
-		state_chart.send_event("idle")
+	#if anim_name == "Attack_1":	
+		#parent.is_attacking = false
+		#state_chart.send_event("idle")
 	
 	pass # Replace with function body.
