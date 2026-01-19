@@ -43,6 +43,10 @@ func _on_ground_state_state_physics_processing(delta: float) -> void:
 
 
 func _on_air_state_state_physics_processing(delta: float) -> void:
+	
+	if !parent.can_dash:
+		return
+	
 	_gravity_and_jump_mechanic(delta)
 	pass 
 	

@@ -56,6 +56,12 @@ func _on_air_state_state_physics_processing(delta: float) -> void:
 	if Input.is_action_just_pressed("attack"):
 		parent.can_attack = false	
 		
+	if !parent.can_dash:
+		state_chart.send_event("dash")
+		return
+		
+	if Input.is_action_just_pressed("dash"):
+		parent.can_dash = false					
 		
 	if parent.velocity.y >= 0.0:
 		state_chart.send_event("fall")

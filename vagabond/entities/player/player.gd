@@ -52,5 +52,8 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	
 	if anim_name == "Dash_End":
 		can_dash = true
+		
+	if anim_name == "Air_Dash_End":
+		can_dash = true		
 
-	pass # Replace with function body.
+	pass

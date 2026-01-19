@@ -31,7 +31,7 @@ func _on_dash_state_physics_processing(delta: float) -> void:
 	if dash_timer <= 0.0:
 		player.velocity.x = 0.0
 		get_parent().animation_player.play("Dash_End")
-	pass # Replace with function body.
+	pass 
 
 
 func _on_dash_state_exited() -> void:
