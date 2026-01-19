@@ -10,7 +10,7 @@ extends CharacterBody2D
 
 
 var input_direction: Vector2
-var can_double_jump: bool = true
+var can_double_jump: bool = false
 var can_attack: bool = true
 var can_dash: bool = true
 
