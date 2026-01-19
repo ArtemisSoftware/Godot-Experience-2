@@ -1,4 +1,4 @@
-[gd_scene load_steps=103 format=3 uid="uid://bl3irlw1tm0ws"]
+[gd_scene load_steps=122 format=3 uid="uid://bl3irlw1tm0ws"]
 
 [ext_resource type="Script" uid="uid://cfmooddpylb2u" path="res://vagabond/entities/player/player.gd" id="1_3mc3f"]
 [ext_resource type="Texture2D" uid="uid://dyjcx61i2e4fy" path="res://vagabond/entities/player/sprites/vagabond-idle.png" id="1_oosq7"]
@@ -14,10 +14,13 @@
 [ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="5_c2xvs"]
 [ext_resource type="Texture2D" uid="uid://snqkllvw4b8n" path="res://vagabond/entities/player/sprites/vagabond-landing-prep-jump.png" id="5_pxjd3"]
 [ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="6_gblrv"]
+[ext_resource type="Texture2D" uid="uid://cijodx2b2scnt" path="res://vagabond/entities/player/sprites/vagabond-death.png" id="6_gk830"]
 [ext_resource type="Script" uid="uid://dmcpimqxdl67r" path="res://vagabond/entities/player/state_machine/state_transition_manager.gd" id="8_5knyt"]
 [ext_resource type="PackedScene" uid="uid://bcwkugn6v3oy7" path="res://addons/godot_state_charts/utilities/state_chart_debugger.tscn" id="9_c2xvs"]
 [ext_resource type="Script" uid="uid://dqb2ibwl1xej4" path="res://vagabond/entities/player/state_machine/states/idle.gd" id="9_gblrv"]
+[ext_resource type="Texture2D" uid="uid://g0h674orgfbp" path="res://vagabond/entities/player/sprites/vagabond-knockback.png" id="9_ynwxy"]
 [ext_resource type="Script" uid="uid://bcp5c4prxc4b3" path="res://vagabond/entities/player/state_machine/states/run.gd" id="10_4skfq"]
+[ext_resource type="PackedScene" uid="uid://bwrfvjphsg6eh" path="res://vagabond/shared/hurt box/hurt_box.tscn" id="11_tca13"]
 [ext_resource type="Script" uid="uid://c50wxanc2ku0q" path="res://vagabond/entities/player/state_machine/root_state_manager.gd" id="12_mi4b3"]
 [ext_resource type="Script" uid="uid://dnqcj8u7hkna8" path="res://vagabond/entities/player/state_machine/states/jump.gd" id="14_0poyo"]
 [ext_resource type="Script" uid="uid://digqjvqw5h3vf" path="res://vagabond/entities/player/state_machine/states/double_jump.gd" id="15_3j4cs"]
@@ -25,6 +28,8 @@
 [ext_resource type="Script" uid="uid://dfue7412w7v86" path="res://vagabond/entities/player/state_machine/states/air_attacks.gd" id="21_wqbqd"]
 [ext_resource type="Script" uid="uid://bciado58awksi" path="res://vagabond/entities/player/state_machine/states/dash.gd" id="23_il2en"]
 [ext_resource type="Script" uid="uid://bsojjn8gugt7s" path="res://vagabond/entities/player/state_machine/states/air_dash.gd" id="25_tca13"]
+[ext_resource type="Script" uid="uid://blscci1otjtr" path="res://vagabond/entities/player/state_machine/states/hurt.gd" id="27_b1yyy"]
+[ext_resource type="Script" uid="uid://cuikp33glxny2" path="res://vagabond/entities/player/state_machine/states/dead.gd" id="28_fjwk6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vppda"]
 atlas = ExtResource("2_3j4cs")
@@ -186,6 +191,34 @@ region = Rect2(128, 0, 64, 64)
 atlas = ExtResource("4_03tjx")
 region = Rect2(192, 0, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_huq7a"]
+atlas = ExtResource("6_gk830")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7t5sh"]
+atlas = ExtResource("6_gk830")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsddw"]
+atlas = ExtResource("6_gk830")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22dkj"]
+atlas = ExtResource("6_gk830")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kekj"]
+atlas = ExtResource("6_gk830")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6rjf"]
+atlas = ExtResource("6_gk830")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_guyq8"]
+atlas = ExtResource("6_gk830")
+region = Rect2(64, 64, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_03tjx"]
 atlas = ExtResource("2_oiack")
 region = Rect2(0, 0, 64, 64)
@@ -205,6 +238,22 @@ region = Rect2(64, 0, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_vruir"]
 atlas = ExtResource("3_mi4b3")
 region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17bnd"]
+atlas = ExtResource("9_ynwxy")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnfah"]
+atlas = ExtResource("9_ynwxy")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6v73x"]
+atlas = ExtResource("9_ynwxy")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfhr6"]
+atlas = ExtResource("9_ynwxy")
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4skfq"]
 atlas = ExtResource("1_oosq7")
@@ -428,6 +477,32 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_huq7a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t5sh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gsddw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22dkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kekj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6rjf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_guyq8")
+}],
+"loop": true,
+"name": &"Dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_03tjx")
 }, {
 "duration": 1.0,
@@ -450,6 +525,23 @@ animations = [{
 "loop": false,
 "name": &"Fall",
 "speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17bnd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnfah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6v73x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfhr6")
+}],
+"loop": true,
+"name": &"Hurt",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1042,6 +1134,64 @@ tracks/1/keys = {
 "values": [0, 1]
 }
 
+[sub_resource type="Animation" id="Animation_r75me"]
+resource_name = "Hurt"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Hurt"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_57se2"]
+resource_name = "Dead"
+length = 0.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Dead"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_il2en"]
 _data = {
 &"Air_Attack_1": SubResource("Animation_gcwqi"),
@@ -1054,13 +1204,18 @@ _data = {
 &"Attack_3": SubResource("Animation_8xat6"),
 &"Dash": SubResource("Animation_scban"),
 &"Dash_End": SubResource("Animation_f3rjl"),
+&"Dead": SubResource("Animation_57se2"),
 &"Double_Jump": SubResource("Animation_03tjx"),
 &"Fall": SubResource("Animation_wqbqd"),
+&"Hurt": SubResource("Animation_r75me"),
 &"Idle": SubResource("Animation_mi4b3"),
 &"Jump": SubResource("Animation_3j4cs"),
 &"RESET": SubResource("Animation_pxjd3"),
 &"Run": SubResource("Animation_0poyo")
 }
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vruir"]
+size = Vector2(8, 20)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_03tjx"]
 radius = 4.0
@@ -1152,6 +1307,15 @@ animation = &"Idle"
 libraries = {
 &"": SubResource("AnimationLibrary_il2en")
 }
+
+[node name="Hurt Box" parent="Body" instance=ExtResource("11_tca13")]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Hurt Box"]
+position = Vector2(-1, 2)
+shape = SubResource("RectangleShape2D_vruir")
+debug_color = Color(0.66398394, 0.5129732, 0, 0.41960785)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-0.55, 2)
@@ -1274,6 +1438,12 @@ delay_in_seconds = "0.0"
 script = ExtResource("6_gblrv")
 to = NodePath("../../Air State")
 event = &"air"
+delay_in_seconds = "0.0"
+
+[node name="to_hurt" type="Node" parent="StateChart/Root/Ground State"]
+script = ExtResource("6_gblrv")
+to = NodePath("../../Hurt")
+event = &"hurt"
 delay_in_seconds = "0.0"
 
 [node name="Air State" type="Node" parent="StateChart/Root"]
@@ -1419,6 +1589,36 @@ to = NodePath("../../Ground State")
 event = &"ground"
 delay_in_seconds = "0.0"
 
+[node name="to_hurt" type="Node" parent="StateChart/Root/Air State"]
+script = ExtResource("6_gblrv")
+to = NodePath("../../Hurt")
+event = &"hurt"
+delay_in_seconds = "0.0"
+
+[node name="Hurt" type="Node" parent="StateChart/Root"]
+script = ExtResource("5_c2xvs")
+
+[node name="to_ground" type="Node" parent="StateChart/Root/Hurt"]
+script = ExtResource("6_gblrv")
+to = NodePath("../../Ground State")
+event = &"ground"
+delay_in_seconds = "0.0"
+
+[node name="to_dead" type="Node" parent="StateChart/Root/Hurt"]
+script = ExtResource("6_gblrv")
+to = NodePath("../../Dead")
+event = &"dead"
+delay_in_seconds = "0.0"
+
+[node name="to_air" type="Node" parent="StateChart/Root/Hurt"]
+script = ExtResource("6_gblrv")
+to = NodePath("../../Air State")
+event = &"air"
+delay_in_seconds = "0.0"
+
+[node name="Dead" type="Node" parent="StateChart/Root"]
+script = ExtResource("5_c2xvs")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="StateChartDebugger" parent="CanvasLayer" instance=ExtResource("9_c2xvs")]
@@ -1463,12 +1663,21 @@ script = ExtResource("23_il2en")
 [node name="Air_Dash" type="Node" parent="Root_State_Manager/State Transition Manager"]
 script = ExtResource("25_tca13")
 
+[node name="Hurt" type="Node" parent="Root_State_Manager/State Transition Manager"]
+script = ExtResource("27_b1yyy")
+
+[node name="Dead" type="Node" parent="Root_State_Manager/State Transition Manager"]
+script = ExtResource("28_fjwk6")
+
 [node name="Attack CoolDown Timer" type="Timer" parent="."]
 wait_time = 0.5
 one_shot = true
 
 [connection signal="animation_finished" from="Body/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="Body/AnimationPlayer" to="Root_State_Manager/State Transition Manager" method="_on_animation_player_animation_finished"]
+[connection signal="area_entered" from="Body/Hurt Box" to="Root_State_Manager/State Transition Manager/Hurt" method="_on_hurt_box_area_entered"]
+[connection signal="health_depleted" from="Body/Hurt Box" to="Root_State_Manager/State Transition Manager/Dead" method="_on_hurt_box_health_depleted"]
+[connection signal="health_updated" from="Body/Hurt Box" to="." method="_on_hurt_box_health_updated"]
 [connection signal="state_physics_processing" from="StateChart/Root/Ground State" to="Root_State_Manager" method="_on_ground_state_state_physics_processing"]
 [connection signal="state_physics_processing" from="StateChart/Root/Ground State" to="Root_State_Manager/State Transition Manager" method="_on_ground_state_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Ground State/Idle" to="Root_State_Manager/State Transition Manager/Idle" method="_on_idle_state_entered"]
@@ -1504,5 +1713,7 @@ one_shot = true
 [connection signal="state_entered" from="StateChart/Root/Air State/Air_Dash" to="Root_State_Manager/State Transition Manager/Air_Dash" method="_on_air_dash_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Air State/Air_Dash" to="Root_State_Manager/State Transition Manager/Air_Dash" method="_on_air_dash_state_exited"]
 [connection signal="state_physics_processing" from="StateChart/Root/Air State/Air_Dash" to="Root_State_Manager/State Transition Manager/Air_Dash" method="_on_air_dash_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Hurt" to="Root_State_Manager/State Transition Manager/Hurt" method="_on_hurt_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Dead" to="Root_State_Manager/State Transition Manager/Dead" method="_on_dead_state_entered"]
 [connection signal="timeout" from="Attack CoolDown Timer" to="Root_State_Manager/State Transition Manager/Attacks" method="_on_attack_cool_down_timer_timeout"]
 [connection signal="timeout" from="Attack CoolDown Timer" to="Root_State_Manager/State Transition Manager/Air_Attacks" method="_on_attack_cool_down_timer_timeout"]

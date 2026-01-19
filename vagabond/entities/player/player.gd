@@ -18,6 +18,9 @@ var is_attacking: bool = false
 var is_falling: bool = false
 var jump_count: int
 
+var is_hurt: bool = false
+var is_dead: bool = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.player = self
@@ -29,8 +32,12 @@ func _process(delta: float) -> void:
 	pass
 	
 func _physics_process(delta: float) -> void:
-	_flip()
 	state_transition._transition()
+	
+	if is_dead:
+		return
+	
+	_flip()
 	move_and_slide()
 	pass	
 
@@ -55,5 +62,8 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		
 	if anim_name == "Air_Dash_End":
 		can_dash = true		
+
+	if anim_name == "Hurt":
+		is_hurt = false	
 
 	pass

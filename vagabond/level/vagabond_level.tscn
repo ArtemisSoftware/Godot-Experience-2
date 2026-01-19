@@ -1,11 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://cuvglnom2c8tj"]
+[gd_scene load_steps=6 format=3 uid="uid://cuvglnom2c8tj"]
 
 [ext_resource type="PackedScene" uid="uid://bl3irlw1tm0ws" path="res://vagabond/entities/player/player.tscn" id="1_bc7ww"]
+[ext_resource type="PackedScene" uid="uid://bsx2mj5u4xo4c" path="res://vagabond/shared/hit box/hit_box.tscn" id="2_um11p"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_um11p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_snopp"]
 size = Vector2(1.0013605, 1.0126579)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2iwcb"]
+size = Vector2(12, 23)
 
 [node name="Vagabond Level" type="Node2D"]
 
@@ -37,3 +41,20 @@ position = Vector2(65, 153)
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(65, 157)
 zoom = Vector2(3.5, 3.5)
+
+[node name="Hit Box" parent="." instance=ExtResource("2_um11p")]
+position = Vector2(-1, 210)
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hit Box"]
+position = Vector2(1, 1.5)
+shape = SubResource("RectangleShape2D_2iwcb")
+debug_color = Color(0.9988511, 0, 0.14321712, 0.41960785)
+
+[node name="ColorRect" type="ColorRect" parent="Hit Box"]
+offset_left = -5.0
+offset_top = -10.0
+offset_right = 7.0
+offset_bottom = 21.0
+color = Color(0.8039216, 0.043137256, 0.15294118, 1)

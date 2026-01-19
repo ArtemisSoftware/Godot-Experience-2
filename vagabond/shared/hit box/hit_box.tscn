@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bsx2mj5u4xo4c"]
+
+[ext_resource type="Script" uid="uid://dbo5h60g7fqhf" path="res://vagabond/shared/hit box/hit_box.gd" id="1_psd64"]
+
+[node name="Hit Box" type="Area2D"]
+script = ExtResource("1_psd64")
